@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093845-7A4D-CardinalityDifferenceForPrimeRegularSymmetricPartitionImages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2",
+      "source": {
+        "revision": "854e5fe99b715617c8aac1ba701b4862af48d6f7",
+        "path": "README.md",
+        "sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Seventeen",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan posed the conjecture. Both cases follow from fixed-weight injectivity of the pairwise-product map. The input weight and the pairwise products determine the power sums at successive powers of two, which in turn determine the original partition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $k\\in\\{1,2\\}$, take all partitions of $n$ into at least $k$ positive parts. From each such partition form an image partition by taking one product for every choice of $k$ distinct part positions, keeping all multiplicities. Let $r_{p,k}(n)$ count the distinct image partitions whose parts are all indivisible by $p$.\n\nThe conjectured identity is\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & \\text{if } p\\mid n,\\\\\n1 & \\text{if } p\\nmid n.\n\\end{cases}\n$$",
+          "title": "Cardinality Difference for Prime-Regular Elementary Symmetric Partition Images",
+          "value": "Formalizing the identity verifies how power sums recover a fixed-weight partition from its pairwise products and how the one-part partition controls the cardinality difference."
+        },
+        "zh": {
+          "statement": "对 $k\\in\\{1,2\\}$，考虑 $n$ 的所有至少有 $k$ 个正部件的整数分拆。对每个这样的分拆，从中每选取 $k$ 个不同位置，就将这些位置上的部件相乘，所得乘积构成像分拆的部件，保留全部重数。令 $r_{p,k}(n)$ 表示所有部件均不被 $p$ 整除的不同像分拆的个数。\n\n猜想的等式为\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & p\\mid n,\\\\\n1 & p\\nmid n.\n\\end{cases}\n$$",
+          "title": "素数正则初等对称分拆像集的基数之差",
+          "value": "形式化这个等式可验证如何利用幂和从两两乘积恢复总和固定的分拆，以及单部件分拆如何决定两个像集的基数之差。"
+        }
+      }
+    }
+  }
 }
