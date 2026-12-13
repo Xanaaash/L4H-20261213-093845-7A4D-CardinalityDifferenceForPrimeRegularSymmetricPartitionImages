@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2",
-      "source": {
-        "revision": "854e5fe99b715617c8aac1ba701b4862af48d6f7",
-        "path": "README.md",
-        "sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Section Five, Conjecture Seventeen",
-        "prior_credit": "Ballantine, Beck, Merca, and Sagan posed the conjecture. Both cases follow from fixed-weight injectivity of the pairwise-product map. The input weight and the pairwise products determine the power sums at successive powers of two, which in turn determine the original partition."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\in\\{1,2\\}$, take all partitions of $n$ into at least $k$ positive parts. From each such partition form an image partition by taking one product for every choice of $k$ distinct part positions, keeping all multiplicities. Let $r_{p,k}(n)$ count the distinct image partitions whose parts are all indivisible by $p$.\n\nThe conjectured identity is\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & \\text{if } p\\mid n,\\\\\n1 & \\text{if } p\\nmid n.\n\\end{cases}\n$$",
@@ -38,7 +23,46 @@
           "title": "素数正则初等对称分拆像集的基数之差",
           "value": "形式化这个等式可验证如何利用幂和从两两乘积恢复总和固定的分拆，以及单部件分拆如何决定两个像集的基数之差。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At weight zero the unique ordinary partition has no parts and is excluded from both input domains. Both image sets are empty and the prime divides zero. At weight one only the order-one image exists and it is regular for every prime.",
+        "correspondence": {
+          "conclusion": "The signed difference subtracts the order-two count from the order-one count. It is zero when the prime divides the weight and one when it does not divide the weight.",
+          "correspondence": "The lengths, weights, position choices, duplicate output parts, distinct image partitions, regularity test, order of subtraction, and both values agree with the fixed source and bilingual statement.",
+          "definitions": "Section One defines product images by taking one product per set of selected positions. Section Five filters the set of resulting partitions by divisibility of all parts. The frozen multiset and set definitions implement these two levels.",
+          "hypotheses": "The modulus ranges over all primes. The weight ranges over the nonnegative partition weights from Section One, including zero. All input parts are positive and the length is at least the order of the image.",
+          "reviewer": "site-review-mDoMhb5fPQAVw0gb0K3wLTfRFjwyaysiMGg0ItWRl4k",
+          "scope": "The result covers the entire piecewise identity in Conjecture Seventeen. Its two branches share the same universal quantifiers and no further restrictions on the prime or weight.",
+          "source_statement": "Section Five, Conjecture Seventeen states the difference of the counts of regular order-one and order-two images of partitions at a common weight, with regularity measured at an arbitrary prime."
+        },
+        "dependencies": "The Lean target defines the images and uses Mathlib multisets, products, sets, finite cardinalities, primality and divisibility. Each input and therefore each image family is finite at a fixed weight. The statement assumes no injectivity result.",
+        "domains": "The source orders the positive parts of a partition. A multiset uniquely determines that ordered partition by sorting. Natural numbers cover the weights including zero, and integer subtraction preserves the source equality of cardinality differences.",
+        "evidence": {
+          "audit_sha256": "b71b5f38d1661aa848de7a2c2b9865950a7d88d4e6aa9e47b86a989be3f9a32e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88515a25bb0f34f5d44886d450fb6d3eecc8264df7018bc4e8d4a4543c3e7aae"
+        },
+        "nonvacuity": "For prime two, weights two and three satisfy the divisibility and nondivisibility conditions respectively. Partitions with exactly the required number of parts enter each input domain at their first possible positive weights.",
+        "preparer": "site-publication-854e5fe99b715617c8aac1ba701b4862af48d6f7",
+        "reviewer": "site-review-mDoMhb5fPQAVw0gb0K3wLTfRFjwyaysiMGg0ItWRl4k",
+        "source_sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
+        "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Seventeen",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan posed the conjecture. Both cases follow from fixed-weight injectivity of the pairwise-product map. The input weight and the pairwise products determine the power sums at successive powers of two, which in turn determine the original partition.",
+        "revision": "854e5fe99b715617c8aac1ba701b4862af48d6f7",
+        "sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195"
+      },
+      "state": "ready",
+      "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2"
     }
   }
 }
