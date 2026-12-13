@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weights zero and one are included. The primality hypothesis excludes modulus zero and modulus one.",
+      "clause": "prime-and-weight",
+      "conclusion": "For each pair satisfying primality, the same two image counts at that weight enter the piecewise identity.",
+      "definitions": "Natural numbers encode both parameters, and natural-number primality selects exactly the prime moduli in the source.",
+      "dependencies": "This clause uses natural-number types and primality from Mathlib. It introduces no regularity or injectivity assumption on input partitions.",
+      "hypotheses": "The paper states primality explicitly. Its partition-weight convention in Section One includes the empty partition at weight zero.",
+      "nonvacuity": "Prime two and weights zero, one, and two are concrete inputs for the universally quantified identity.",
+      "quantifiers": "The target universally quantifies the prime parameter and the nonnegative partition weight. Each weight is tested at every prime.",
+      "scope_and_credit": "Section Five introduces the prime in Conjecture Seventeen, and Section One supplies the partition-weight convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the only ordinary partition is empty and neither positive order admits it. A one-part partition qualifies at order one.",
+      "clause": "partition-domain",
+      "conclusion": "The existential domain includes all partitions of the given weight meeting the length bound, including those at equality in that bound.",
+      "definitions": "A multiset of positive natural numbers represents exactly one partition when written in weakly decreasing order. Its sum is the weight.",
+      "dependencies": "The domain uses multiset sum and cardinality. At positive weight the part values and the length are bounded by that weight.",
+      "hypotheses": "Every part is positive, the sum equals the given weight, and the number of parts with multiplicity is at least the image order.",
+      "nonvacuity": "At weights one and two, the partition into ones realizes the exact length bound for the respective image orders.",
+      "quantifiers": "For each candidate image, the target asks for an input multiset of the given weight at order one or two.",
+      "scope_and_credit": "Section One defines the ordinary partition set and its restriction to partitions whose length is at least the order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one returns the input multiset. When the length equals the order exactly one product is produced.",
+      "clause": "product-multiplicities",
+      "conclusion": "The image parts are the products constituting individual summands of the elementary symmetric polynomial. They form an output partition.",
+      "definitions": "The multiset powerset of a fixed cardinality counts position selections with multiplicity, and mapping products retains all resulting multiplicities.",
+      "dependencies": "Lean uses the cardinality-restricted multiset powerset and multiset map and product, which preserve the counts of equal output parts.",
+      "hypotheses": "Selections use distinct positions from an input of sufficient length, and all selected factors are positive by the partition-domain clause.",
+      "nonvacuity": "The paper's example with parts three, two, one and one gives products six, three, three, two, two and one, testing repeated positions and products.",
+      "quantifiers": "For each input partition and fixed order, each unordered selection of the specified number of positions contributes one part.",
+      "scope_and_credit": "Section One defines this construction from square-free monomials and illustrates the repeated products in the order-two case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length restrictions make both image sets empty at weight zero. The order-two set is also empty at weight one.",
+      "clause": "regular-image-set",
+      "conclusion": "The cardinality of this set is the quantity defined in Section Five for each of the two selected image orders.",
+      "definitions": "The set contains one element per image multiset. Its cardinality counts each qualifying output once while retaining multiplicities of its parts.",
+      "dependencies": "Finiteness comes from bounded positive-part multisets at fixed weight and is preserved by taking their images and filtering by regularity.",
+      "hypotheses": "The divisibility filter tests the output parts, and the input weight and length conditions apply to the producing multiset.",
+      "nonvacuity": "At weight one the singleton partition with part one gives a regular order-one output for every prime.",
+      "quantifiers": "Regularity holds for every part of each proposed output. Membership also requires at least one eligible input partition producing that output.",
+      "scope_and_credit": "Section One defines the image sets and Section Five defines the count of regular members of those sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero both counts are zero and the divisible case applies. At weight one the counts are one and zero and the indivisible case applies.",
+      "clause": "signed-piecewise-identity",
+      "conclusion": "The order-one count minus the order-two count equals zero in the divisible case and one in the indivisible case.",
+      "definitions": "Each image count is cast to integers before subtraction. The condition uses natural-number divisibility of the original partition weight.",
+      "dependencies": "The statement uses signed integer subtraction, cardinalities of finite image sets, and the decidable natural-number divisibility test.",
+      "hypotheses": "The prime hypothesis is shared. Divisibility and its negation are the two exhaustive conditions selecting the right-hand value.",
+      "nonvacuity": "Prime two and weights two and three realize both divisibility conditions. Thus neither case is excluded by the domains.",
+      "quantifiers": "For every prime and every nonnegative weight, both cases come from the single divisibility decision at the same input pair.",
+      "scope_and_credit": "This is the entirety of the original authors' Conjecture Seventeen, including the direction of subtraction and both fixed values.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88515a25bb0f34f5d44886d450fb6d3eecc8264df7018bc4e8d4a4543c3e7aae",
+  "repository": "lean4human/L4H-20261213-093845-7A4D-CardinalityDifferenceForPrimeRegularSymmetricPartitionImages",
+  "reviewer_operation": "site-review-mDoMhb5fPQAVw0gb0K3wLTfRFjwyaysiMGg0ItWRl4k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent source is the single displayed identity in Section Five, Conjecture Seventeen. Section One supplies the partition, the length-restricted position products, and the image set. Section Five supplies the regularity condition and the image count. The frozen statement includes the prime and weight quantifiers, both order indices, the signed subtraction, both divisibility branches, and the weight-zero case. The forward differences in Conjecture Eighteen are separate source questions.",
+  "source_digest": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
+  "target_id": "proposition"
+}
