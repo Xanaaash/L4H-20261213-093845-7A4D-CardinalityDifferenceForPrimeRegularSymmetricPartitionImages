@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any prime and $n$ any nonnegative integer.",
+      "id": "prime-and-weight",
+      "lean_fragment": "∀ (p n : ℕ), Nat.Prime p →\n    ((regularSymmetricImages p 1 n).ncard : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\in\\{1,2\\}$, take all partitions of $n$ into at least $k$ positive parts.",
+      "id": "partition-domain",
+      "lean_fragment": "∃ parts : Multiset ℕ, (∀ a ∈ parts, 0 < a) ∧ parts.sum = n ∧\n      k ≤ parts.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "From each such partition form an image partition by taking one product for every choice of $k$ distinct part positions, keeping all multiplicities.",
+      "id": "product-multiplicities",
+      "lean_fragment": "(Multiset.powersetCard k parts).map fun factors => factors.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r_{p,k}(n)$ count the distinct image partitions whose parts are all indivisible by $p$.",
+      "id": "regular-image-set",
+      "lean_fragment": "{image | (∀ a ∈ image, ¬ p ∣ a) ∧\n    ∃ parts : Multiset ℕ, (∀ a ∈ parts, 0 < a) ∧ parts.sum = n ∧\n      k ≤ parts.card ∧ elementarySymmetricParts k parts = image}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured identity is\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & \\text{if } p\\mid n,\\\\\n1 & \\text{if } p\\nmid n.\n\\end{cases}\n$$",
+      "id": "signed-piecewise-identity",
+      "lean_fragment": "((regularSymmetricImages p 1 n).ncard : ℤ) -\n      ((regularSymmetricImages p 2 n).ncard : ℤ) =\n        if p ∣ n then 0 else 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-854e5fe99b715617c8aac1ba701b4862af48d6f7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition represents partitions by multisets of positive natural numbers and counts the resulting image sets. It states both values of their integer cardinality difference for every prime and every nonnegative weight.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca, and Bruce E. Sagan proposed the identity in Conjecture Seventeen. The implementation handoff records a candidate argument using power sums.",
+      "motivation": "The conjecture compares the numbers of distinct prime-regular partitions obtained from individual parts and from products of pairs in partitions of a fixed weight.",
+      "statement": "For $k\\in\\{1,2\\}$, take all partitions of $n$ into at least $k$ positive parts. From each such partition form an image partition by taking one product for every choice of $k$ distinct part positions, keeping all multiplicities. Let $r_{p,k}(n)$ count the distinct image partitions whose parts are all indivisible by $p$.\n\nThe conjectured identity is\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & \\text{if } p\\mid n,\\\\\n1 & \\text{if } p\\nmid n.\n\\end{cases}\n$$",
+      "title": "Cardinality Difference for Prime-Regular Elementary Symmetric Partition Images"
+    },
+    "zh": {
+      "contribution": "冻结命题将分拆表示为正自然数的多重集，并对不同像分拆计数。它对任意素数和任意非负总和陈述基数之差在整除与不整除两种情形下的值。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克、米尔恰·默尔恰和布鲁斯·萨根在猜想十七提出该恒等式。实现交接另载一份以幂和为基础的候选论证。",
+      "motivation": "原猜想比较固定总和下由单个部件和两两部件乘积得到的不同素数正则像分拆的个数。",
+      "statement": "对 $k\\in\\{1,2\\}$，考虑 $n$ 的所有至少有 $k$ 个正部件的整数分拆。对每个这样的分拆，从中每选取 $k$ 个不同位置，就将这些位置上的部件相乘，所得乘积构成像分拆的部件，保留全部重数。令 $r_{p,k}(n)$ 表示所有部件均不被 $p$ 整除的不同像分拆的个数。\n\n猜想的等式为\n$$\nr_{p,1}(n)-r_{p,2}(n)=\n\\begin{cases}\n0 & p\\mid n,\\\\\n1 & p\\nmid n.\n\\end{cases}\n$$",
+      "title": "素数正则初等对称分拆像集的基数之差"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093845-7A4D-CardinalityDifferenceForPrimeRegularSymmetricPartitionImages",
+  "review_scope": {
+    "boundary_cases": "At weight zero the unique ordinary partition has no parts and is excluded from both input domains. Both image sets are empty and the prime divides zero. At weight one only the order-one image exists and it is regular for every prime.",
+    "correspondence": {
+      "conclusion": "The signed difference subtracts the order-two count from the order-one count. It is zero when the prime divides the weight and one when it does not divide the weight.",
+      "correspondence": "The lengths, weights, position choices, duplicate output parts, distinct image partitions, regularity test, order of subtraction, and both values agree with the fixed source and bilingual statement.",
+      "definitions": "Section One defines product images by taking one product per set of selected positions. Section Five filters the set of resulting partitions by divisibility of all parts. The frozen multiset and set definitions implement these two levels.",
+      "hypotheses": "The modulus ranges over all primes. The weight ranges over the nonnegative partition weights from Section One, including zero. All input parts are positive and the length is at least the order of the image.",
+      "reviewer": "site-review-mDoMhb5fPQAVw0gb0K3wLTfRFjwyaysiMGg0ItWRl4k",
+      "scope": "The result covers the entire piecewise identity in Conjecture Seventeen. Its two branches share the same universal quantifiers and no further restrictions on the prime or weight.",
+      "source_statement": "Section Five, Conjecture Seventeen states the difference of the counts of regular order-one and order-two images of partitions at a common weight, with regularity measured at an arbitrary prime."
+    },
+    "dependencies": "The Lean target defines the images and uses Mathlib multisets, products, sets, finite cardinalities, primality and divisibility. Each input and therefore each image family is finite at a fixed weight. The statement assumes no injectivity result.",
+    "domains": "The source orders the positive parts of a partition. A multiset uniquely determines that ordered partition by sorting. Natural numbers cover the weights including zero, and integer subtraction preserves the source equality of cardinality differences.",
+    "nonvacuity": "For prime two, weights two and three satisfy the divisibility and nondivisibility conditions respectively. Partitions with exactly the required number of parts enter each input domain at their first possible positive weights.",
+    "preparer": "site-publication-854e5fe99b715617c8aac1ba701b4862af48d6f7",
+    "reviewer": "site-review-mDoMhb5fPQAVw0gb0K3wLTfRFjwyaysiMGg0ItWRl4k",
+    "source_sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
+    "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Seventeen",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck, Merca, and Sagan posed the conjecture. Both cases follow from fixed-weight injectivity of the pairwise-product map. The input weight and the pairwise products determine the power sums at successive powers of two, which in turn determine the original partition.",
+    "revision": "854e5fe99b715617c8aac1ba701b4862af48d6f7",
+    "sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195"
+  },
+  "source_digest": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195",
+  "sources": {
+    "README.md": {
+      "sha256": "d5e5caf88643114fa17c6b9ddf2706194542a669be9d7a4d765efacdf45c3195"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef elementarySymmetricParts (k : ℕ) (parts : Multiset ℕ) : Multiset ℕ :=\n  (Multiset.powersetCard k parts).map fun factors => factors.prod\n\ndef regularSymmetricImages (p k n : ℕ) : Set (Multiset ℕ) :=\n  {image | (∀ a ∈ image, ¬ p ∣ a) ∧\n    ∃ parts : Multiset ℕ, (∀ a ∈ parts, 0 < a) ∧ parts.sum = n ∧\n      k ≤ parts.card ∧ elementarySymmetricParts k parts = image}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ), Nat.Prime p →\n    ((regularSymmetricImages p 1 n).ncard : ℤ) -\n      ((regularSymmetricImages p 2 n).ncard : ℤ) =\n        if p ∣ n then 0 else 1\n",
+    "state": "preparing",
+    "target_digest": "e900b4078953de3400f9924e894e07576233e5ac114d6fc6b280afd80c7ae2e2"
+  },
+  "target_id": "proposition"
+}
